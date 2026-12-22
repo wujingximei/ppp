@@ -1,0 +1,46 @@
+# 由 Docker Compose 启动 MySQL、后端和前端，独立命名卷存储容器教学数据。
+name: taskflow-learning
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: taskflow_learning
+      MYSQL_USER: taskflow
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?generate .env first}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?generate .env first}
+    volumes:
+      - learning_data:/var/lib/mysql
+      - ./deploy/test_db.sql:/docker-entrypoint-initdb.d/test_db.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  api:
+    build: ./backend
+    command: ["sh", "-c", "python -m alembic upgrade head && exec python -m uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    environment:
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_USER: taskflow
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  learning_data:

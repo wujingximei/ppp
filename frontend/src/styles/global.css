@@ -1,0 +1,136 @@
+/* main.js 加载的公共布局和视觉样式。配合 Element Plus，供账号页与工作区使用。 */
+:root {
+  color: #20263d; background: #f6f7fb; font: 15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;
+  --ink: #20263d; --muted: #67718a; --accent: #5453dc; --border: #e2e5ef;
+  --el-color-primary: #5453dc; --el-border-radius-base: 9px;
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,p { margin: 0 }
+h1,h2,h3,p,small,.prose { overflow-wrap: anywhere }
+h1 { font-size: clamp(24px,3vw,32px); letter-spacing: -.6px; line-height: 1.35; margin-top: 6px }
+h1 span { font-size: 19px; font-weight: 500 }
+h2 { font-size: 18px; line-height: 1.45 }
+small { color: var(--muted); font-size: 13px; letter-spacing: .5px }
+a { text-decoration: none; color: var(--accent); font-weight: 550 }
+a:hover { color: #3d36b2 }
+p, span { color: var(--muted) }
+p { margin: 12px 0 }
+svg { flex-shrink: 0 }
+button, input, select, textarea { font: inherit; color: inherit }
+button:not([class^=el-]), a.primary {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap;
+  background:white; padding:9px 16px; min-height:42px; border:1px solid var(--border);
+  border-radius:10px; cursor:pointer; font-size:14px; font-weight:550; transition:background .18s;
+}
+button:not([class^=el-]):hover { background:#eef0ff }
+button.primary:not([class^=el-]), a.primary { background:var(--accent); color:white; border-color:transparent }
+button.primary:not([class^=el-]):hover, a.primary:hover { background:#433ec0 }
+button.plain:not([class^=el-]) { background:transparent; border:0; padding:5px }
+button:disabled { opacity:.6 }
+button svg,.primary svg,nav svg { width:18px;height:18px }
+input, select, textarea {
+  min-width:0; width:100%; padding:10px 12px; background:white; border:1px solid #dce0ec;
+  border-radius:9px; font-size:14px; min-height:43px;
+}
+textarea { min-height:100px; resize:vertical }
+label { display:grid; gap:6px; font-size:14px; font-weight:550; min-width:0 }
+label>* { font-weight:400 }
+:focus-visible { outline:3px solid #ababfb; outline-offset:2px }
+.stack { display:grid; gap:19px }
+.row,header,.inline,.brand,.identity { display:flex; align-items:center; gap:12px }
+.row,header,.identity { justify-content:space-between; flex-wrap:wrap }
+.inline { gap:9px }
+header { margin:0 0 24px }
+header>div:first-child { min-width:0 }
+.brand { color:inherit; font-weight:750; font-size:24px; letter-spacing:-1px }
+.brand img { width:36px }
+.auth { min-height:100vh; display:grid; grid-template-columns:1.05fr 1fr; background:white }
+.poster { display:flex; flex-direction:column; justify-content:space-between; padding:6vh 5vw;
+  background:radial-gradient(ellipse at 70% 37%,#454da1,transparent 60%),#202650; color:white; overflow:hidden }
+.poster p { color:#c6ccf8 }
+.art { display:grid; place-items:center; position:relative; min-height:380px }
+.orbit { position:absolute; width:min(42vw,485px); aspect-ratio:1; border:1px solid #ffffff30; border-radius:50% }
+.orbit.inner { width:min(34vw,380px); border-style:dashed }
+.sheet { position:relative; transform:rotate(-7deg); background:white; padding:30px; width:min(30vw,325px);
+  border-radius:24px; color:var(--ink); box-shadow:0 22px 65px #0b123565,15px 12px 0 #858cf488 }
+.sheet small { color:var(--accent); font-weight:750; font-size:11px; letter-spacing:2px }
+.sheet h3 { font-size:23px; margin:4px 0 18px }
+.sheet p { display:flex; gap:12px; color:#46516a; align-items:center; font-size:14px }
+.sheet svg { width:18px; color:var(--accent) }
+.sheet p:first-of-type { text-decoration:line-through; color:var(--muted) }
+.seal { position:absolute; margin:155px 0 0 min(28vw,300px); color:#18443f; background:#74e4c5; padding:15px; display:flex; border-radius:22px; transform:rotate(10deg) }
+.entry { display:grid; place-items:center; padding:40px 24px }
+.entry form { width:min(100%,365px) }
+.entry h1 { margin:0 0 10px }
+.entry p { text-align:center; font-size:14px }
+.entry input, .entry button.primary { min-height:48px }
+.workspace { display:grid; grid-template-columns:235px minmax(0,1fr); min-height:100vh }
+aside { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; padding:30px 18px 18px; background:white; border-right:1px solid var(--border) }
+aside .brand { padding:0 12px; margin-bottom:36px }
+nav { display:grid; gap:6px }
+nav a { display:flex; align-items:center; gap:12px; padding:12px 14px; color:#535e77; border-radius:10px; font-size:14px }
+nav small { padding:24px 14px 8px; border-top:1px solid var(--border); margin-top:14px }
+nav a.router-link-exact-active,nav a.active,nav a:hover { background:#efefff; color:var(--accent) }
+.identity { margin-top:auto; padding-top:14px; border-top:1px solid var(--border); gap:2px }
+.identity button:first-child { max-width:155px; white-space:normal; overflow-wrap:anywhere }
+.avatar,.icon { background:#e9ebff; color:var(--accent); width:33px; height:33px; border-radius:50%; display:inline-grid; place-items:center; flex-shrink:0 }
+.icon { width:48px; height:48px; border-radius:14px }
+.content { width:100%; max-width:1350px; padding:clamp(22px,4.5vw,68px); margin:0 auto; min-width:0 }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(325px,100%),1fr)); gap:20px }
+.panel,.metrics>div { min-width:0; border:1px solid var(--border); border-radius:16px; padding:24px; background:white; box-shadow:0 3px 9px #1b254004 }
+.project { color:var(--ink); font-weight:400; transition:transform .18s }
+.project:hover { border-color:#bcbdf4; transform:translateY(-3px) }
+.project h2 { margin-top:22px }
+.project p { min-height:48px; font-size:14px; margin-bottom:20px }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:26px 0 }
+.metrics strong { display:block; font-size:32px; margin-top:5px }
+.metrics span,.row span,.line p { font-size:14px }
+.line { padding:16px 0 0; margin:16px 0; border-top:1px solid var(--border); overflow-wrap:anywhere }
+.line:last-child { margin-bottom:0 }
+.prose { white-space:pre-wrap; margin:18px 0 0 }
+.tag { display:inline-flex; align-items:center; padding:4px 10px; border-radius:7px; color:#514dc7; background:#eeeeff; font-size:13px }
+.tag.done { background:#e1f7ee; color:#127355 }
+.tag.todo { background:#eff1f7; color:#5d6479 }
+.green,.low { color:#118362 }
+.danger,.high { color:#c4414f }
+.medium { color:#9c620d }
+.filters { display:grid; grid-template-columns:2fr repeat(3,1fr) auto; gap:10px; margin-bottom:18px }
+.table { padding:0; overflow:auto }
+table { border-collapse:collapse; width:100%; min-width:690px; text-align:left; font-size:14px }
+th,td { padding:14px 18px; white-space:nowrap }
+th { background:#fafbfe; color:#67718a; font-weight:500; font-size:13px }
+td { border-top:1px solid #eceef5 }
+td:first-child { width:40%; white-space:normal; overflow-wrap:anywhere }
+td a { color:var(--ink) }
+tbody tr:hover { background:#f9faff }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start }
+.panel+.pair,.panel form.stack { margin-top:20px }
+.empty { text-align:center; padding:42px 10px }
+.chart { height:310px; width:100% }
+.el-dialog,.el-message-box { max-width:calc(100vw - 26px); border-radius:16px!important; padding:24px!important }
+.el-pagination { margin-top:20px; justify-content:flex-end }
+@media(max-width:960px) {
+  .workspace,.auth { display:block }
+  .poster { padding:22px }
+  .art,.poster>div:last-child { display:none }
+  .entry { padding-top:10vh }
+  aside { position:static; height:auto; padding:16px; border-bottom:1px solid var(--border) }
+  aside .brand { margin:0; padding:0; font-size:20px }
+  .identity { position:absolute; right:18px; top:12px; margin:0; padding:0; border:0 }
+  nav { display:flex; gap:4px; overflow:auto; margin-top:14px }
+  nav a { flex-shrink:0; padding:8px; gap:5px }
+  nav small { display:none }
+  .filters,.metrics { grid-template-columns:1fr 1fr }
+  .filters input { grid-column:span 2 }
+  .pair { grid-template-columns:1fr }
+  .panel:not(.table),.metrics>div { padding:17px }
+  .inline { flex-wrap:wrap }
+  .inline input { flex:1; min-width:135px }
+}
+@media(max-width:520px) {
+  nav svg { display:none }
+  nav a { font-size:13px; padding:7px 6px }
+  .identity button:first-child { max-width:115px }
+  .content { padding:22px 15px }
+  .entry { padding-top:6vh }
+}

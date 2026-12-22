@@ -1,0 +1,6 @@
+<!-- 品牌标识，由浏览器、登录页与工作区使用，无外部依赖。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+ <rect width="40" height="40" rx="12" fill="#5453dc"/>
+ <path d="M10 13h19M10 20h12M10 27h7" stroke="white" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="28" cy="26" r="4" fill="#80edcd"/>
+</svg>
